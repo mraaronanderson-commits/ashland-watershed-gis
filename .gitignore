@@ -1,0 +1,20 @@
+# Separate project — has its own repo
+COA_evac/
+
+# R session artifacts
+.RData
+.Rhistory
+.Rproj.user/
+
+# OS
+.DS_Store
+
+# Temp / intermediate raster files (regenerated at runtime)
+*.rds
+/tmp/
+
+# WhiteboxTools working directories (auto-created at runtime)
+granite_eph_*/
+granite_cal_*/
+glenwood_*/
+huc12_*/
