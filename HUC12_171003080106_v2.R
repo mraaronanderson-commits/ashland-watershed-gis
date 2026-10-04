@@ -385,7 +385,7 @@ p <- ggplot() +
     plot.margin     = margin(20, 20, 20, 20)
   )
 
-out_pdf <- file.path(path.expand("~"), "R_GIS",
+out_pdf <- file.path(path.expand("~"), "Documents", "Claude", "R_GIS",
                      paste0("HUC12_", huc12_code, ".pdf"))
 pdf(file = out_pdf, width = 8.5, height = 11)
 print(p)

@@ -100,7 +100,8 @@ ws_poly <- terra::as.polygons(ws_rast, dissolve = TRUE) |>
   sf::st_as_sf() |>
   sf::st_transform(4269)
 
-drnarea_sqm   <- as.numeric(sf::st_area(sf::st_transform(ws_poly, 2914)))
+# geodesic m² — EPSG:2914 is in US feet, so st_area() there returns ft²
+drnarea_sqm   <- as.numeric(sf::st_area(ws_poly))
 drnarea_sqmi  <- drnarea_sqm / 2589988.11
 drnarea_acres <- drnarea_sqmi * 640
 cat(sprintf("Drainage area: %.4f sq mi  (%.1f acres)\n",
